@@ -3,6 +3,7 @@ services:
     name: crypto-info-dashboard
     runtime: python
     plan: free
+    region: frankfurt
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
     envVars:
