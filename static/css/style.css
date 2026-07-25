@@ -1,0 +1,384 @@
+:root {
+  --bg: #0f1420;
+  --panel: #1a2233;
+  --border: #2a3550;
+  --text: #e5e9f0;
+  --muted: #8b96ad;
+  --green: #26a69a;
+  --red: #ef5350;
+  --accent: #4f8cff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  padding: 24px 32px 12px;
+}
+
+header h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.notice {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.notice-inline {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: normal;
+}
+
+main {
+  padding: 0 32px 48px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: right;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+th:nth-child(2), td:nth-child(2) { text-align: left; }
+th:first-child, td:first-child { text-align: left; width: 24px; }
+
+.coin-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coin-cell img { width: 20px; height: 20px; }
+.coin-symbol { color: var(--muted); font-size: 12px; }
+
+.up { color: var(--green); }
+.down { color: var(--red); }
+
+#search-form {
+  display: flex;
+  gap: 8px;
+}
+
+#ticker-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #0f1420;
+  color: var(--text);
+  font-size: 14px;
+}
+
+button {
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover { opacity: 0.9; }
+
+.error {
+  color: var(--red);
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+#chart-container {
+  height: 320px;
+  margin-bottom: 8px;
+}
+
+#rsi-container {
+  height: 120px;
+  margin-bottom: 16px;
+}
+
+#signal-box h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+#signal-bias {
+  font-weight: bold;
+  margin: 0 0 8px;
+}
+
+#signal-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+#signal-long { background: var(--green); }
+#signal-short { background: var(--red); }
+
+#signal-reasons {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#ai-analysis-box,
+#onchain-box {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+#ai-analysis-box h3,
+#onchain-box h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+#ai-analysis-content p,
+#onchain-content p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 10px;
+}
+
+#ai-analysis-content .loading,
+#ai-analysis-content .error,
+#onchain-content .loading,
+#onchain-content .error {
+  color: var(--muted);
+  font-style: italic;
+}
+
+#ai-analysis-content .error,
+#onchain-content .error {
+  color: var(--red);
+  font-style: normal;
+}
+
+#ai-analysis-content .cache-note,
+#onchain-content .cache-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: -4px;
+}
+
+#onchain-content ul.key-points {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#onchain-content .signal-label {
+  font-weight: bold;
+}
+
+#ai-signal-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+#ai-signal-bar .long { background: var(--green); }
+#ai-signal-bar .short { background: var(--red); }
+
+.news-section .news-content p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 10px;
+}
+
+.news-section .loading,
+.news-section .error {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.news-section .error {
+  color: var(--red);
+  font-style: normal;
+}
+
+.news-section .cache-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.news-section ul.key-points {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.news-section details {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.news-section details summary {
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.news-section .source-list {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.8;
+}
+
+.news-section .source-list a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.news-section .source-list a:hover {
+  text-decoration: underline;
+}
+
+.news-section .source-outlet {
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+#verdict-box {
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: #16203a;
+}
+
+#verdict-box h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+#verdict-content p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 10px;
+}
+
+#verdict-content .loading,
+#verdict-content .error {
+  color: var(--muted);
+  font-style: italic;
+}
+
+#verdict-content .error {
+  color: var(--red);
+  font-style: normal;
+}
+
+#verdict-content .cache-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#verdict-content .verdict-label {
+  font-size: 17px;
+  font-weight: bold;
+  margin: 0 0 10px;
+}
+
+#verdict-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+#verdict-bar .buy { background: var(--green); }
+#verdict-bar .sell { background: var(--red); }
+
+#verdict-content ul.key-points {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#verdict-content .macro-snapshot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#verdict-content .macro-item span.up { color: var(--green); }
+#verdict-content .macro-item span.down { color: var(--red); }
+
+@media (max-width: 520px) {
+  header {
+    padding: 16px 16px 10px;
+  }
+
+  main {
+    padding: 0 12px 32px;
+  }
+
+  section {
+    padding: 14px;
+  }
+
+  #top10-table {
+    font-size: 12px;
+  }
+
+  .coin-cell img {
+    width: 16px;
+    height: 16px;
+  }
+
+  #search-form {
+    flex-direction: column;
+  }
+
+  #chart-container {
+    height: 260px;
+  }
+}
