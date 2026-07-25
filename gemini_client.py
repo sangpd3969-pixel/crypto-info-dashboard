@@ -216,20 +216,18 @@ ONCHAIN_ANALYSIS_SCHEMA = {
 
 
 def get_onchain_analysis(symbol, signals):
-    """Interprets free Binance Futures market signals (funding rate, open interest,
-    long/short ratios, taker buy/sell ratio) as a substitute for paid on-chain
+    """Interprets free Bybit derivatives market signals (funding rate, open interest
+    trend, long/short account ratio trend) as a substitute for paid on-chain
     services, cached per day per symbol while the underlying signals are unchanged."""
     input_signature = hashlib.sha256(json.dumps(signals, sort_keys=True).encode()).hexdigest()
 
     def build():
         prompt = (
             "너는 선물시장 파생상품 데이터로 자금 흐름과 투기 심리를 분석하는 전문가야. "
-            f"아래는 {symbol} 무기한 선물의 최근 데이터야 (시간순, 마지막이 최신):\n\n"
+            f"아래는 {symbol} 무기한 선물(바이빗 기준)의 최근 데이터야 (시간순, 마지막이 최신):\n\n"
             f"펀딩비(%, 양수면 롱이 숏에게 지불): {signals['funding_rate_pct']}\n"
-            f"미결제약정(계약 수): {signals['open_interest']}\n"
-            f"전체 계정 롱/숏 비율 추이: {signals['global_long_short_ratio']}\n"
-            f"상위 트레이더 롱/숏 포지션 비율 추이: {signals['top_trader_long_short_ratio']}\n"
-            f"테이커 매수/매도 비율 추이(1보다 크면 매수 우세): {signals['taker_buy_sell_ratio']}\n\n"
+            f"미결제약정 추이: {signals['open_interest_trend']}\n"
+            f"계정 롱/숏 비율 추이(1보다 크면 롱 우세): {signals['long_short_account_ratio_trend']}\n\n"
             "이 데이터를 바탕으로 자금 흐름과 포지션 쏠림(과열 매수/과열 매도, 롱숏 스퀴즈 위험 등)을 "
             "해석하는 4~6문장의 한국어 분석(analysis)과, 3~4개의 핵심 포인트(key_points)를 알려줘."
         )

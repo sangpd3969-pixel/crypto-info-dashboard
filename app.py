@@ -29,16 +29,6 @@ def service_worker():
     return app.send_static_file("sw.js")
 
 
-@app.route("/api/_debug/fapi")
-def debug_fapi():
-    r = requests.get(
-        "https://fapi.binance.com/fapi/v1/premiumIndex",
-        params={"symbol": "BTCUSDT"},
-        timeout=10,
-    )
-    return jsonify({"status_code": r.status_code, "body": r.text[:500]})
-
-
 @app.route("/api/top10")
 def top10():
     params = {
