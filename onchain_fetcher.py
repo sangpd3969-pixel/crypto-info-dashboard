@@ -15,30 +15,32 @@ def fetch_futures_signals(symbol):
         premium = requests.get(
             f"{FAPI_BASE}/fapi/v1/premiumIndex", params={"symbol": symbol}, timeout=10
         )
-        if premium.status_code != 400:
-            open_interest = requests.get(
-                f"{FAPI_BASE}/fapi/v1/openInterest", params={"symbol": symbol}, timeout=10
-            )
-            global_ratio = requests.get(
-                f"{FAPI_BASE}/futures/data/globalLongShortAccountRatio",
-                params={"symbol": symbol, "period": "1h", "limit": 6},
-                timeout=10,
-            )
-            top_trader_ratio = requests.get(
-                f"{FAPI_BASE}/futures/data/topLongShortPositionRatio",
-                params={"symbol": symbol, "period": "1h", "limit": 6},
-                timeout=10,
-            )
-            taker_ratio = requests.get(
-                f"{FAPI_BASE}/futures/data/takerlongshortRatio",
-                params={"symbol": symbol, "period": "1h", "limit": 6},
-                timeout=10,
-            )
+        if premium.status_code == 400:
+            raise OnchainDataError(f"'{symbol}'은(는) 바이낸스 선물시장에 상장되어 있지 않습니다.")
+        if premium.status_code != 200:
+            raise OnchainDataError("바이낸스 선물 데이터를 가져오지 못했습니다.")
+
+        open_interest = requests.get(
+            f"{FAPI_BASE}/fapi/v1/openInterest", params={"symbol": symbol}, timeout=10
+        )
+        global_ratio = requests.get(
+            f"{FAPI_BASE}/futures/data/globalLongShortAccountRatio",
+            params={"symbol": symbol, "period": "1h", "limit": 6},
+            timeout=10,
+        )
+        top_trader_ratio = requests.get(
+            f"{FAPI_BASE}/futures/data/topLongShortPositionRatio",
+            params={"symbol": symbol, "period": "1h", "limit": 6},
+            timeout=10,
+        )
+        taker_ratio = requests.get(
+            f"{FAPI_BASE}/futures/data/takerlongshortRatio",
+            params={"symbol": symbol, "period": "1h", "limit": 6},
+            timeout=10,
+        )
     except requests.RequestException:
         raise OnchainDataError("바이낸스 선물 서버에 연결하지 못했습니다.")
 
-    if premium.status_code == 400:
-        raise OnchainDataError(f"'{symbol}'은(는) 바이낸스 선물시장에 상장되어 있지 않습니다.")
     if not all(r.status_code == 200 for r in (open_interest, global_ratio, top_trader_ratio, taker_ratio)):
         raise OnchainDataError("바이낸스 선물 데이터를 가져오지 못했습니다.")
 
